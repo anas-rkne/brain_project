@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Media — بدائل الساعة: ثلاثة ملفات</title>
+<style>
+  @font-face{font-family:'Changa';font-style:normal;font-weight:400 800;font-display:block;src:url('/fonts/6.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+  @font-face{font-family:'Changa';font-style:normal;font-weight:400 800;font-display:block;src:url('/fonts/8.woff2') format('woff2');unicode-range:U+0000-00FF;}
+  @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:300 700;font-display:block;src:url('/fonts/37.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F;}
+  @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:300 700;font-display:block;src:url('/fonts/40.woff2') format('woff2');unicode-range:U+0000-00FF;}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400 500;font-display:block;src:url('/fonts/26.woff2') format('woff2');unicode-range:U+0000-00FF;}
+  @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:block;src:url('/fonts/72.woff2') format('woff2');unicode-range:U+0000-00FF;}
+
+  :root{
+    --bg:#080808; --panel:#0d0d0d; --line:rgba(243,241,234,.12); --line-2:rgba(243,241,234,.26);
+    --ink:#f3f1ea; --ink-2:#b3b0a7; --ink-3:#8c8981;
+    --yellow:#fbe23d; --gold:#c8a96a; --silver:#c9cbc8; --bronze:#b07a4a;
+    --paper:#efe8d7; --paper-2:#e2d7bd; --oxblood:#4c1616; --leather:#17120d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--yellow);color:#0a0a0a}
+  a{color:inherit}
+  .wrap{width:min(100% - 96px,1280px);margin-inline:auto}
+
+  .top{padding-block:clamp(38px,6vw,76px) clamp(28px,4vw,44px);border-bottom:1px solid var(--line)}
+  .rail{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;font:400 9px/1.6 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+  .rail b{font-weight:400;color:var(--ink)}
+  .rail i{display:inline-block;width:6px;height:6px;background:var(--yellow);margin-inline-end:8px}
+  .top h1{margin:clamp(26px,3.6vw,44px) 0 0;font-family:'Changa',sans-serif;font-weight:700;font-size:clamp(34px,5vw,64px);line-height:1.2}
+  .top h1 span{color:var(--ink-3)}
+  .top p{margin:18px 0 0;max-width:64ch;color:var(--ink-2);font-size:15px;line-height:1.95}
+  .top p b{color:var(--ink);font-weight:600}
+
+  .concept{padding-block:clamp(38px,5.4vw,64px);border-bottom:1px solid var(--line)}
+  .head{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px 22px;align-items:start}
+  .num{font:400 13px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--ink-3);padding-top:8px}
+  .kick{margin:0 0 7px;font:400 9px/1.6 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .head h2{margin:0;font-family:'Changa',sans-serif;font-weight:600;font-size:clamp(24px,2.8vw,38px);line-height:1.25}
+  .head .lead{margin:10px 0 0;max-width:62ch;color:var(--ink-2);font-size:14.5px;line-height:1.9}
+  .tag{align-self:start;margin-top:4px;padding:6px 10px 5px;border:1px solid var(--line-2);font:400 8.5px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+  .tag.hot{border-color:var(--yellow);color:var(--yellow)}
+
+  .body{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:clamp(20px,3vw,36px);margin-top:clamp(22px,3vw,32px)}
+  .stage{position:relative;aspect-ratio:16/9;min-height:400px;border:1px solid var(--line-2);background:#060606;overflow:hidden;display:grid;place-items:center}
+  .stage-label{position:absolute;z-index:8;top:14px;inset-inline-start:16px;font:400 8.5px/1.5 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,241,234,.5)}
+  .stage-cap{position:absolute;z-index:8;bottom:12px;inset-inline-start:16px;display:inline-flex;align-items:center;gap:8px;font:400 9px/1.5 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,241,234,.6)}
+  .stage-cap::before{content:"";width:5px;height:5px;background:var(--yellow)}
+  .dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(243,241,234,.22) 0 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:radial-gradient(ellipse 70% 62% at 50% 48%,#000,rgba(0,0,0,.8) 44%,transparent 78%);mask-image:radial-gradient(ellipse 70% 62% at 50% 48%,#000,rgba(0,0,0,.8) 44%,transparent 78%);opacity:.5}
+  .spot{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(200,169,106,.12),transparent 62%);pointer-events:none}
+
+  /* ── A: dossier ─────────────────────────────────────────── */
+  .dossier{position:relative;width:min(76%,620px);aspect-ratio:1.62;display:flex;perspective:1300px;transform:rotateX(5deg);z-index:2}
+  .dossier::after{content:"";position:absolute;left:4%;right:4%;bottom:-9%;height:12%;background:radial-gradient(ellipse at center,rgba(0,0,0,.75),transparent 70%);filter:blur(7px);z-index:-1}
+  .cover{position:relative;width:44%;height:100%;border:1px solid #3b2d19;border-radius:5px 2px 2px 5px;background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 7px),
+    linear-gradient(140deg,#1c1610,#120f0b 55%,#0b0907);
+    box-shadow:0 30px 40px -26px #000, inset 0 0 0 4px rgba(200,169,106,.06);
+    transform-origin:right center;transform:rotateY(13deg);z-index:1}
+  .cover::before{content:"";position:absolute;inset:12px;border:1px solid rgba(200,169,106,.28);border-radius:2px}
+  .cover::after{content:"BM";position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:.08em;color:rgba(200,169,106,.55)}
+  .cover-tab{position:absolute;top:16px;inset-inline-start:-8px;padding:4px 8px 3px;background:var(--oxblood);color:#f1e8d7;font:500 7px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-3deg)}
+  .page{position:relative;width:56%;height:94%;margin-top:3%;margin-inline-start:-2%;background:
+    linear-gradient(90deg,rgba(0,0,0,.12),transparent 6%),
+    var(--paper);color:#1a1410;border:1px solid #cdbd97;box-shadow:0 24px 40px -24px rgba(0,0,0,.8);z-index:2;padding:22px 22px 18px}
+  .page::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.015) 0 1px,transparent 1px 4px);pointer-events:none}
+  .page-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(26,20,16,.3);font:500 8px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;color:rgba(26,20,16,.6)}
+  .page h3{margin:12px 0 2px;font-family:'Changa',sans-serif;font-size:24px;font-weight:600;line-height:1.3}
+  .page .meta{font:400 9px/1.5 'IBM Plex Mono',monospace;letter-spacing:.06em;color:rgba(26,20,16,.55)}
+  .page ul{margin:12px 0 0;padding:0;list-style:none}
+  .page li{position:relative;margin:0 0 6px;padding-inline-start:11px;font-size:11px;line-height:1.6;color:rgba(26,20,16,.78)}
+  .page li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:3px;height:3px;background:#1a1410;opacity:.45}
+  .page-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:8px 10px;background:#1a1410;color:#f1e8d7;font-size:10px;font-weight:600}
+  .page-cta span{font-family:'IBM Plex Mono',monospace}
+  .seal{position:absolute;z-index:4;bottom:14px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#6d2225,#3c0f12 70%);border:1px solid #7e2c30;box-shadow:0 6px 10px -6px #000,inset 0 0 0 3px rgba(0,0,0,.2);transform:rotate(-12deg);color:#e8cfc5;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:.05em}
+  .seal::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(232,207,197,.4);border-radius:50%}
+  .clasp{position:absolute;z-index:5;top:42%;inset-inline-start:41%;width:28px;height:44px;border-radius:4px;background:linear-gradient(90deg,#6f5429,#e2c98e 42%,#8d713e 70%,#4e3d1f);border:1px solid #4e3d1f;box-shadow:0 4px 8px -4px #000}
+  .clasp::after{content:"";position:absolute;left:50%;top:8px;width:2px;height:28px;transform:translateX(-50%);background:rgba(0,0,0,.45)}
+
+  /* ── B: hanging file ────────────────────────────────────── */
+  .archive{position:relative;width:min(76%,620px);z-index:2;display:flex;flex-direction:column;align-items:center}
+  .railbar{position:relative;width:100%;height:7px;border-radius:4px;background:linear-gradient(180deg,#e2c98e,#8d713e 45%,#4e3d1f);box-shadow:0 6px 12px -8px #000}
+  .railbar::before,.railbar::after{content:"";position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 35% 30%,#e2c98e,#8d713e 55%,#4e3d1f);border:1px solid #3c2c12}
+  .railbar::before{left:8px}.railbar::after{right:8px}
+  .hook{position:absolute;top:7px;width:1px;height:38px;background:linear-gradient(180deg,#c8a96a,transparent)}
+  .hook.l{left:25%}.hook.r{right:25%}
+  .folder{position:relative;width:82%;margin-top:26px;aspect-ratio:1.42;background:
+    linear-gradient(160deg,#e3d3ae,#cdb98c 70%,#bda577);border:1px solid #8a744a;box-shadow:0 26px 40px -24px #000;z-index:2}
+  .folder-tab{position:absolute;top:-23px;inset-inline-start:8%;width:42%;height:24px;background:#d9c9a3;border:1px solid #8a744a;border-bottom:0;border-radius:5px 5px 0 0;display:flex;align-items:center;padding-inline:10px;font:500 8.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#4d3f2a}
+  .folder-tab b{color:#241c12;font-weight:600}
+  .sheet{position:absolute;inset:8% 7% 7% 9%;background:var(--paper);border:1px solid #cdbd97;box-shadow:0 12px 20px -14px rgba(0,0,0,.55);padding:20px 20px 16px;transform:rotate(-1deg);z-index:3}
+  .sheet::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 4px);pointer-events:none}
+  .sheet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(26,20,16,.28);font:500 8px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;color:rgba(26,20,16,.6)}
+  .sheet h3{margin:11px 0 2px;font-family:'Changa',sans-serif;font-size:23px;font-weight:600;line-height:1.3;color:#1a1410}
+  .sheet .meta{font:400 9px/1.5 'IBM Plex Mono',monospace;color:rgba(26,20,16,.55)}
+  .sheet ul{margin:11px 0 0;padding:0;list-style:none}
+  .sheet li{position:relative;margin:0 0 6px;padding-inline-start:11px;font-size:11px;line-height:1.6;color:rgba(26,20,16,.78)}
+  .sheet li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:3px;height:3px;background:#1a1410;opacity:.45}
+  .sheet-cta{display:inline-flex;align-items:center;gap:22px;margin-top:12px;padding:8px 11px;background:var(--yellow);color:#1a1410;font-size:10px;font-weight:600}
+  .index-tabs{position:absolute;top:12%;inset-inline-end:-1px;z-index:4;display:flex;flex-direction:column;gap:4px}
+  .index-tabs span{padding:5px 7px 4px;background:#d9c9a3;border:1px solid #8a744a;border-inline-end:0;font:500 7px/1.2 'IBM Plex Mono',monospace;color:#4d3f2a;transform:translateX(0)}
+  .index-tabs span.on{background:var(--oxblood);color:#f1e8d7;border-color:#3c0f12;transform:translateX(-3px)}
+  .string{position:absolute;z-index:4;top:9%;inset-inline-start:12%;width:70px;height:46px;border:1px solid #7e2c30;border-radius:50%;transform:rotate(-18deg);opacity:.8}
+  .string::after{content:"";position:absolute;right:-7px;bottom:-6px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a3338,#4c1616);border:1px solid #2e0b0d}
+
+  /* ── C: swatch book ─────────────────────────────────────── */
+  .swatch{position:relative;width:min(70%,520px);aspect-ratio:1.05;z-index:2}
+  .card{position:absolute;left:50%;bottom:12%;width:49%;aspect-ratio:.68;border-radius:3px;background:var(--paper);border:1px solid #cdbd97;box-shadow:0 22px 32px -22px #000;transform-origin:22% 92%;transform:translateX(-50%) rotate(var(--r,0deg));color:#1a1410}
+  .card::before{content:"";position:absolute;inset:0;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+  .card.c3{--r:-13deg;background:#e7dcc4;z-index:1}
+  .card.c2{--r:-6deg;background:#efe8d7;z-index:2}
+  .card.c1{--r:0deg;z-index:3;padding:20px 18px 16px}
+  .card.c3::after,.card.c2::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:linear-gradient(180deg,var(--gold),#6f5429)}
+  .card.c2::after{background:linear-gradient(180deg,var(--silver),#6c706d)}
+  .card.c1::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:linear-gradient(180deg,var(--bronze),#6a4224)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(26,20,16,.28);font:500 8px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;color:rgba(26,20,16,.6)}
+  .card h3{margin:11px 0 2px;font-family:'Changa',sans-serif;font-size:22px;font-weight:600;line-height:1.3}
+  .card .meta{font:400 9px/1.5 'IBM Plex Mono',monospace;color:rgba(26,20,16,.55)}
+  .card ul{margin:11px 0 0;padding:0;list-style:none}
+  .card li{position:relative;margin:0 0 6px;padding-inline-start:11px;font-size:10.5px;line-height:1.6;color:rgba(26,20,16,.78)}
+  .card li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:3px;height:3px;background:#1a1410;opacity:.45}
+  .card-cta{display:inline-flex;align-items:center;gap:18px;margin-top:11px;padding:7px 10px;background:#1a1410;color:#f1e8d7;font-size:10px;font-weight:600}
+  .foil{position:absolute;top:16px;inset-inline-end:16px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;color:rgba(200,169,106,.75)}
+  .post{position:absolute;z-index:5;left:22%;bottom:9%;width:36px;height:36px;border-radius:50%;transform:translate(-50%,50%);background:radial-gradient(circle at 35% 30%,#ecd7a6,#c8a96a 48%,#6f5429);border:1px solid #4e3d1f;box-shadow:0 6px 10px -6px #000}
+  .post::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;transform:translate(-50%,-50%) rotate(-28deg);background:#4e3d1f;border-radius:1px}
+  .post::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(78,61,31,.45)}
+  .post-ring{position:absolute;z-index:4;left:22%;bottom:9%;width:52px;height:52px;border-radius:50%;transform:translate(-50%,50%);border:1px solid rgba(200,169,106,.35)}
+
+  /* ── notes ──────────────────────────────────────────────── */
+  .notes{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .note{padding:14px 0;border-bottom:1px solid var(--line)}
+  .note h3{margin:0 0 6px;font:400 9px/1.5 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+  .note p{margin:0;font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+  .note ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+  .note li{position:relative;padding-inline-start:12px;font-size:12px;line-height:1.7;color:var(--ink-2)}
+  .note li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:4px;height:1px;background:var(--gold)}
+  .note strong{color:var(--ink);font-weight:500}
+  .swatches{display:flex;flex-wrap:wrap;gap:6px}
+  .sw{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid var(--line);font:400 7.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--ink-3)}
+  .sw i{width:12px;height:12px;border:1px solid rgba(255,255,255,.18);flex:none}
+  .refs{display:flex;flex-direction:column;gap:4px}
+  .refs a{text-decoration:none;font-size:11.5px;color:var(--ink-2)}
+  .refs a:hover{color:var(--ink)}
+  .refs small{display:block;font:400 7.5px/1.5 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--ink-3)}
+
+  .rec{padding-block:clamp(38px,5vw,60px)}
+  .rec h2{margin:0;font-family:'Changa',sans-serif;font-size:clamp(26px,3.2vw,40px);font-weight:600}
+  .rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .rec-card{border:1px solid var(--line-2);padding:16px;background:#0c0c0c}
+  .rec-card h3{margin:0 0 6px;font-family:'Changa',sans-serif;font-size:19px;font-weight:600}
+  .rec-card p{margin:0;font-size:12px;line-height:1.8;color:var(--ink-2)}
+  .rec-card .score{display:block;margin-top:10px;font:400 8px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--gold)}
+  .rec-card.pick{border-color:var(--yellow)}
+  .rec-card.pick h3{color:var(--yellow)}
+  .rec-note{margin-top:18px;padding:16px 18px;border:1px solid var(--line-2);display:flex;gap:12px;align-items:flex-start}
+  .rec-note i{width:8px;height:8px;background:var(--yellow);flex:none;margin-top:7px}
+  .rec-note p{margin:0;font-size:13px;line-height:1.9;color:var(--ink-2)}
+  .rec-note b{color:var(--ink);font-weight:600}
+
+  .foot{padding-block:24px 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;font:400 8px/1.6 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .foot i{display:inline-block;width:5px;height:5px;background:var(--yellow);margin-inline-end:8px}
+
+  @media(max-width:1040px){.body{grid-template-columns:1fr}.head{grid-template-columns:40px minmax(0,1fr)}.tag{grid-column:2}.notes{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.note:nth-child(odd){border-inline-end:1px solid var(--line);padding-inline-end:16px}}
+  @media(max-width:760px){.wrap{width:calc(100% - 40px)}.stage{aspect-ratio:4/3.2;min-height:320px}.notes{grid-template-columns:1fr}.note:nth-child(odd){border-inline-end:0;padding-inline-end:0}.rec-grid{grid-template-columns:1fr}.dossier{width:92%}.archive{width:92%}.swatch{width:88%}}
+</style>
+</head>
+<body>
+
+<div class="wrap top">
+  <div class="rail">
+    <span><i></i><b>BRAIN MEDIA</b> — PACKAGES</span>
+    <span>REPLACE THE COIN / 03 FILE DIRECTIONS</span>
+    <span>2026</span>
+  </div>
+  <h1>بدل الساعة،<br><span>ثلاثة ملفات.</span></h1>
+  <p>كل واحد فيهم بيحوّل الباقة من «عملة» لـ<b>وثيقة ملموسة</b> — ملف تنفتح، ملف معلّق، أو دفتر عينات. المواد نفسها: جلد أسود، ورق كريمي، نحاس، وشمع عنّابي. الحركة تصير «فتح ملف» مش «دوران عملة».</p>
+</div>
+
+<!-- ═══════ A ═══════ -->
+<article class="concept wrap">
+  <header class="head">
+    <span class="num">A</span>
+    <div>
+      <p class="kick">THE ROYAL DOSSIER / الملف الملكي</p>
+      <h2>ملف جلدي ينفتح على ورقة العرض</h2>
+      <p class="lead">غلاف جلد أسود، زوايا نحاسية، ختم شمع عنّابي، وورقة كريمية مطبوعة. تختار العائلة فينزلق لسان الملف، وتختار الباقة فترتفع الورقة. فخم، هادئ، وواضح.</p>
+    </div>
+    <span class="tag hot">موصى به</span>
+  </header>
+
+  <div class="body">
+    <div class="stage">
+      <span class="stage-label">A — OPEN DOSSIER / SPEC SHEET</span>
+      <span class="dots"></span><span class="spot"></span>
+      <div class="dossier">
+        <div class="cover">
+          <span class="cover-tab">IDENTITY / 02</span>
+        </div>
+        <div class="page">
+          <div class="page-top"><span>P-04</span><span>10–14 DAYS</span></div>
+          <h3>باقة الهوية المتكاملة</h3>
+          <div class="meta">IDENTITY / 02 · 09 ITEMS</div>
+          <ul>
+            <li>٣ مفاهيم مختلفة للشعار</li>
+            <li>هوية بصرية متكاملة + لوحة ألوان</li>
+            <li>١٠–١٥ عنصر باكيجينغ ومطبوعات</li>
+            <li>٣ بوستات + قالب ستوري</li>
+          </ul>
+          <div class="page-cta">اطلب هذه الباقة <span>←</span></div>
+          <span class="seal">BM</span>
+        </div>
+        <div class="clasp"></div>
+      </div>
+      <span class="stage-cap">افتح الملف — الورقة تطلع</span>
+    </div>
+
+    <aside class="notes">
+      <div class="note"><h3>الفكرة</h3><p>الباقات ملف عميل، مش منتج على رف. الغلاف يحمل العائلة، والورقة تحمل الباقة. لما تختار، الملف «يفتح» والورقة تنزلق — نفس فكرة أرشيف الاستوديو.</p></div>
+      <div class="note"><h3>الحركة</h3><ul><li>الغلاف ينفتح <strong>rotateY</strong> 18° عند تغيير العائلة.</li><li>الورقة ترتفع 10px وتنزلق 6px بspring خفيف.</li><li>الختم الشمعي ينطبع scale 1.15→1 عند اختيار الباقة.</li><li>لمعة نحاسية بطيئة على الزوايا (12s loop).</li></ul></div>
+      <div class="note"><h3>الألوان</h3><div class="swatches"><span class="sw"><i style="background:#17120d"></i>17120D</span><span class="sw"><i style="background:#efe8d7"></i>EFE8D7</span><span class="sw"><i style="background:#c8a96a"></i>C8A96A</span><span class="sw"><i style="background:#4c1616"></i>4C1616</span><span class="sw"><i style="background:#fbe23d"></i>FBE23D</span></div></div>
+      <div class="note"><h3>المراجع</h3><div class="refs"><a href="https://www.awwwards.com/sites/bulgari-eclettica" target="_blank" rel="noreferrer">Bulgari Eclettica<small>MATERIAL / CHAPTERS</small></a><a href="https://www.alange-soehne.com" target="_blank" rel="noreferrer">A. Lange &amp; Söhne<small>LEATHER / BRASS / PAPER</small></a></div></div>
+    </aside>
+  </div>
+</article>
+
+<!-- ═══════ B ═══════ -->
+<article class="concept wrap">
+  <header class="head">
+    <span class="num">B</span>
+    <div>
+      <p class="kick">THE ARCHIVE FILE / الملف المعلّق</p>
+      <h2>ملف معلّق على سكة نحاسية</h2>
+      <p class="lead">ملف أرشيف كريمي معلّق على سكة نحاسية، بلسان لكل عائلة، وشريط عنّابي. الورقة الداخلية عليها تابات P-01…P-07، والتاب الفعّال يبرز للخارج. أقرب للمصنع والأرشيف.</p>
+    </div>
+    <span class="tag">الأكثر أرشيفية</span>
+  </header>
+
+  <div class="body">
+    <div class="stage">
+      <span class="stage-label">B — HANGING FILE / INDEX TABS</span>
+      <span class="dots"></span><span class="spot"></span>
+      <div class="archive">
+        <div class="railbar"><span class="hook l"></span><span class="hook r"></span></div>
+        <div class="folder">
+          <div class="folder-tab"><b>IDENTITY / 02</b> &nbsp; هوية</div>
+          <div class="string"></div>
+          <div class="sheet">
+            <div class="sheet-top"><span>P-04</span><span>10–14 DAYS</span></div>
+            <h3>باقة الهوية المتكاملة</h3>
+            <div class="meta">09 ITEMS · 3 LOGO CONCEPTS</div>
+            <ul>
+              <li>٣ مفاهيم مختلفة للشعار</li>
+              <li>هوية بصرية متكاملة + لوحة ألوان</li>
+              <li>١٠–١٥ عنصر باكيجينغ ومطبوعات</li>
+            </ul>
+            <div class="sheet-cta">اطلب هذه الباقة <span>←</span></div>
+          </div>
+          <div class="index-tabs"><span>P-01</span><span>P-02</span><span>P-03</span><span class="on">P-04</span><span>P-05</span><span>P-06</span><span>P-07</span></div>
+        </div>
+      </div>
+      <span class="stage-cap">اسحب الورقة — التاب يبرز</span>
+    </div>
+
+    <aside class="notes">
+      <div class="note"><h3>الفكرة</h3><p>ملف أرشيف حقيقي: السكة، اللسان، الشريط، والتابات. كل باقة ورقة داخل الملف، والتاب الفعّال هو اللي برّا. بسيط، ملموس، وبيوصل فكرة «عندنا ملف لكل عميل».</p></div>
+      <div class="note"><h3>الحركة</h3><ul><li>الملف يتمايل على السكة <strong>±1.2° / 7s</strong> — حركة مستمرة.</li><li>اللسان ينزلق بين العائلات مع spring.</li><li>الورقة تنزلق للأمام 14px والتاب يبرز 4px.</li><li>الشريط العنّابي يتأرجح بخفة.</li></ul></div>
+      <div class="note"><h3>الألوان</h3><div class="swatches"><span class="sw"><i style="background:#0a0a0a"></i>0A0A0A</span><span class="sw"><i style="background:#d9c9a3"></i>D9C9A3</span><span class="sw"><i style="background:#efe8d7"></i>EFE8D7</span><span class="sw"><i style="background:#c8a96a"></i>C8A96A</span><span class="sw"><i style="background:#4c1616"></i>4C1616</span></div></div>
+      <div class="note"><h3>المراجع</h3><div class="refs"><a href="https://www.awwwards.com/sites/indigo-laboratory" target="_blank" rel="noreferrer">Indigo Laboratory<small>REPEATED MODULE / SPEC LIST</small></a><a href="https://www.awwwards.com/sites/studio-namma" target="_blank" rel="noreferrer">Studio Namma<small>ELASTIC MOTION / GRID</small></a></div></div>
+    </aside>
+  </div>
+</article>
+
+<!-- ═══════ C ═══════ -->
+<article class="concept wrap">
+  <header class="head">
+    <span class="num">C</span>
+    <div>
+      <p class="kick">THE SWATCH BOOK / دفتر العينات</p>
+      <h2>دفتر عينات على مسمار نحاسي</h2>
+      <p class="lead">مروحة كروت سميكة على مسمار نحاسي، زي دفتر عينات ورق أو أقمشة. كل عائلة حافة معدنية، وكل باقة كرت. الكرت الفعّال يرفع ويتمايل، والباقي مروحة خلفه. الأكثر إبداعاً.</p>
+    </div>
+    <span class="tag">الأكثر إبداعاً</span>
+  </header>
+
+  <div class="body">
+    <div class="stage">
+      <span class="stage-label">C — SWATCH FAN / BRASS POST</span>
+      <span class="dots"></span><span class="spot"></span>
+      <div class="swatch">
+        <div class="post-ring"></div>
+        <div class="card c3"></div>
+        <div class="card c2"></div>
+        <div class="card c1">
+          <span class="foil">BM</span>
+          <div class="card-top"><span>P-04</span><span>IDENTITY</span></div>
+          <h3>الهوية المتكاملة</h3>
+          <div class="meta">09 ITEMS · 10–14 DAYS</div>
+          <ul>
+            <li>٣ مفاهيم للشعار</li>
+            <li>هوية + لوحة ألوان + خطوط</li>
+            <li>١٠–١٥ عنصر باكيجينغ</li>
+            <li>٣ بوستات + ستوري</li>
+          </ul>
+          <div class="card-cta">اطلب الباقة <span>←</span></div>
+        </div>
+        <div class="post"></div>
+      </div>
+      <span class="stage-cap">اقلب الكرت — الباقة الجديدة</span>
+    </div>
+
+    <aside class="notes">
+      <div class="note"><h3>الفكرة</h3><p>دفتر عينات material book: ملموس، حرفي، وبيخص استوديو براندنغ. كل عائلة حافة معدن مختلفة، والكروت نفسها ورق سميك. الباقة = عينة تلمسها، مش سطر.</p></div>
+      <div class="note"><h3>الحركة</h3><ul><li>المروحة تتفتح بتتابع <strong>40ms</strong> عند تغيير العائلة.</li><li>الكرت الفعّال يرفع 8px ويميل 2° مع الماوس.</li><li>المسمار النحاسي يدور ببطء <strong>30s</strong> — حركة مستمرة.</li><li>حافة المعدن تلمع مرة عند القلب.</li></ul></div>
+      <div class="note"><h3>الألوان</h3><div class="swatches"><span class="sw"><i style="background:#0a0a0a"></i>0A0A0A</span><span class="sw"><i style="background:#efe8d7"></i>EFE8D7</span><span class="sw"><i style="background:#c8a96a"></i>C8A96A</span><span class="sw"><i style="background:#c9cbc8"></i>C9CBC8</span><span class="sw"><i style="background:#b07a4a"></i>B07A4A</span><span class="sw"><i style="background:#fbe23d"></i>FBE23D</span></div></div>
+      <div class="note"><h3>المراجع</h3><div class="refs"><a href="https://www.awwwards.com/sites/max-mara-the-jacket-circle" target="_blank" rel="noreferrer">Max Mara — The Jacket Circle<small>GAMIFIED LUXURY</small></a><a href="https://www.awwwards.com/sites/bulgari-eclettica" target="_blank" rel="noreferrer">Bulgari Eclettica<small>OBJECT / MATERIAL</small></a></div></div>
+    </aside>
+  </div>
+</article>
+
+<section class="rec wrap">
+  <h2>أي ملف نختار؟</h2>
+  <div class="rec-grid">
+    <div class="rec-card pick"><h3>A — الملف الملكي</h3><p>الأفخم والأوضح. جلد ونحاس وشمع، وحركة فتح هادئة. أفضل توازن بين «ملكي» و«مقروء».</p><span class="score">LUXURY ●●●●● / CLARITY ●●●●●</span></div>
+    <div class="rec-card"><h3>B — الملف المعلّق</h3><p>الأقرب لهوية المصنع والأرشيف. حركة تمايل مستمرة، وتابات واضحة. أقل فخامة من A، بس أكثر حياة.</p><span class="score">CHARACTER ●●●●● / LUXURY ●●●○○</span></div>
+    <div class="rec-card"><h3>C — دفتر العينات</h3><p>الأكثر إبداعاً وحرفية. مروحة كروت ومسمار نحاسي. حلو جداً، بس ممكن يبعد عن «ملف» ويقرب لـ«كتالوج عينات».</p><span class="score">CREATIVITY ●●●●● / CLARITY ●●●○○</span></div>
+  </div>
+  <div class="rec-note"><i></i><p><b>توصيتي: A — الملف الملكي.</b> هو الوحيد اللي بيجمع «ملف» + «فخم» + «واضح» بدون ما يطغى على النص. الجلد والنحاس والشمع موجودين أصلاً في شغل رِمث، فالقسم بيطلع من هوية الموقع. لو بدك حركة مستمرة أقوى، B بيمايل على السكة — بس النحاس والجلد في A أرقى.</p></div>
+</section>
+
+<footer class="foot wrap">
+  <span><i></i>BRAIN MEDIA — PACKAGES / FILE DIRECTIONS</span>
+  <span>3 FILES · 1 PALETTE · 1 ACTION</span>
+</footer>
+
+</body>
+</html>

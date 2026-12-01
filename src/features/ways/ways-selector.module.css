@@ -1,0 +1,735 @@
+/* (05) Ways to work — the stage selector.
+   One instrument instead of three cards: a rotary switch on the brand stage,
+   a readout sheet, and a detent strip that keeps all three ways visible.
+   Hairlines, mono numerals, one accent. No cards, no gradients, no icons. */
+
+/* ── head ─────────────────────────────────────────────────────── */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(26px, 5vw, 72px);
+  align-items: end;
+}
+
+.title {
+  font-size: clamp(28px, 3.35vw, 43px);
+  line-height: 1.22;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.line {
+  display: block;
+}
+
+.headSide {
+  max-width: 46ch;
+}
+
+.body {
+  color: var(--muted);
+  font-size: clamp(14.5px, 1.05vw, 16px);
+  line-height: 1.95;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: clamp(20px, 2.4vw, 28px);
+  padding-top: 14px;
+  border-top: 1px solid var(--line-d);
+  font-size: 10px;
+  color: var(--muted-2);
+}
+
+.meta b {
+  font-family: var(--f-mono);
+  color: var(--txt-2);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── board ────────────────────────────────────────────────────── */
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  margin-top: clamp(40px, 4.8vw, 64px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+[data-shown="true"] .board {
+  animation: board-in 0.8s var(--ease) both;
+}
+
+@keyframes board-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.screw::before,
+.screw::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.screw::before {
+  left: 4px;
+  top: 0;
+  width: 1px;
+  height: 9px;
+}
+
+.screw::after {
+  top: 4px;
+  left: 0;
+  width: 9px;
+  height: 1px;
+}
+
+.screwTl { top: 11px; inset-inline-start: 11px; }
+.screwTr { top: 11px; inset-inline-end: 11px; }
+.screwBl { bottom: 11px; inset-inline-start: 11px; }
+.screwBr { bottom: 11px; inset-inline-end: 11px; }
+
+/* ── dial pane ────────────────────────────────────────────────── */
+.dialPane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(18px, 2.2vw, 28px) clamp(18px, 2.4vw, 32px) clamp(16px, 2vw, 24px);
+  border-inline-end: 1px solid var(--line);
+}
+
+.dialTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-d);
+  font-size: 10px;
+  color: var(--muted-2);
+}
+
+.dialTop b {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.dialStage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding-block: clamp(12px, 2vw, 22px);
+}
+
+.dialBox {
+  position: relative;
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+}
+
+.dial {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: rgba(243, 241, 234, 0.72);
+  overflow: visible;
+}
+
+.dial line,
+.dial circle,
+.dial path {
+  vector-effect: non-scaling-stroke;
+}
+
+.stop {
+  cursor: pointer;
+}
+
+.stopArc {
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.26;
+  transition:
+    stroke 0.35s var(--ease),
+    opacity 0.35s var(--ease);
+}
+
+.stopDot {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 0.35s var(--ease),
+    stroke 0.35s var(--ease),
+    opacity 0.35s var(--ease);
+}
+
+.stopNum {
+  fill: currentColor;
+  opacity: 0.5;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  transition:
+    fill 0.35s var(--ease),
+    opacity 0.35s var(--ease);
+}
+
+.stop[data-on="true"] .stopArc {
+  stroke: var(--yellow);
+  opacity: 1;
+  animation: detent-seat 0.58s var(--ease-detent) both;
+}
+
+.stop[data-on="true"] .stopDot {
+  fill: var(--yellow);
+  stroke: var(--yellow);
+  opacity: 1;
+  animation: detent-dot 0.58s var(--ease-detent) both;
+}
+
+/* the stop seats with a short mechanical overshoot, then holds */
+@keyframes detent-seat {
+  0% {
+    opacity: 0.45;
+    stroke-width: 2;
+  }
+  55% {
+    opacity: 1;
+    stroke-width: 3.2;
+  }
+  100% {
+    opacity: 1;
+    stroke-width: 2;
+  }
+}
+
+@keyframes detent-dot {
+  0% {
+    transform: scale(0.72);
+  }
+  58% {
+    transform: scale(1.34);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.stop[data-on="true"] .stopNum {
+  fill: var(--txt);
+  opacity: 1;
+}
+
+.stop:hover .stopNum {
+  opacity: 1;
+}
+
+/* the knob face */
+.knobDisc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 47%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.knobDisc::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border: 1px solid var(--line-d);
+  border-radius: 50%;
+}
+
+.knobDisc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.18) 0deg 0.5deg,
+    transparent 0.5deg 5deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 0 67%, #000 68%);
+  mask: radial-gradient(circle, transparent 0 67%, #000 68%);
+  opacity: 0.55;
+}
+
+/* the needle runs from the hub to the detent radius */
+.needleWrap {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--angle));
+  transform-origin: 50% 50%;
+  transition: transform 0.62s var(--ease-detent);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.needle {
+  position: absolute;
+  left: 50%;
+  top: 14.44%;
+  width: 1px;
+  height: 35.56%;
+  transform: translateX(-50%);
+  background: var(--yellow);
+}
+
+.needle::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--yellow);
+  transform: translateX(-50%);
+}
+
+.hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg-2);
+}
+
+.hub::before,
+.hub::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.hub::before {
+  left: 4px;
+  top: 0;
+  width: 1px;
+  height: 9px;
+}
+
+.hub::after {
+  top: 4px;
+  left: 0;
+  width: 9px;
+  height: 1px;
+}
+
+.dialHint {
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.8;
+  color: var(--muted-2);
+}
+
+/* ── readout sheet ────────────────────────────────────────────── */
+.readout {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.8vw, 38px) clamp(22px, 3.2vw, 44px) clamp(20px, 2.6vw, 32px);
+}
+
+.readoutTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-d);
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.readoutTop b {
+  color: var(--yellow);
+  font-weight: 500;
+}
+
+.readoutTitle {
+  margin-top: clamp(18px, 2.2vw, 28px);
+  font-size: clamp(27px, 2.9vw, 40px);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.readoutDesc {
+  margin-top: 12px;
+  max-width: 48ch;
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 18px 28px;
+  margin-top: clamp(20px, 2.4vw, 28px);
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.specLabel {
+  display: block;
+  font-size: 9.5px;
+  color: var(--muted-2);
+}
+
+.specValue {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--f-disp);
+  font-size: clamp(24px, 2.4vw, 31px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--yellow);
+}
+
+.specText {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.gets {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-d);
+}
+
+.getsLabel {
+  font-size: 9.5px;
+  color: var(--muted-2);
+}
+
+.gets ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gets li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.gets li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: var(--yellow);
+  opacity: 0.8;
+  flex: none;
+}
+
+.ctaRow {
+  margin-top: auto;
+  padding-top: clamp(22px, 2.6vw, 32px);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding-inline: 20px;
+  border: 1px solid var(--yellow);
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+
+.cta:hover {
+  background: var(--yellow);
+  color: #0a0a0a;
+}
+
+.ctaArrow {
+  font-family: var(--f-mono);
+  font-size: 14px;
+  transition: transform 0.45s var(--ease);
+}
+
+.cta:hover .ctaArrow {
+  transform: translate(3px, -3px);
+}
+
+/* ── detent strip ─────────────────────────────────────────────── */
+.controls {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.control {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "num stage meta"
+    "title title title";
+  gap: 6px 12px;
+  align-items: baseline;
+  min-width: 0;
+  padding: clamp(14px, 1.7vw, 20px) clamp(16px, 2vw, 24px);
+  border-inline-start: 1px solid var(--line);
+  text-align: start;
+  transition: background 0.35s var(--ease);
+}
+
+.control:first-child {
+  border-inline-start: 0;
+}
+
+.control::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline-start: 0;
+  width: 0;
+  height: 2px;
+  background: var(--yellow);
+  transition: width 0.55s var(--ease-detent);
+}
+
+.control[data-on="true"]::before {
+  width: 100%;
+}
+
+.control[data-on="true"] {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.control:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.controlNum {
+  grid-area: num;
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.35s var(--ease);
+}
+
+.controlStage {
+  grid-area: stage;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted-2);
+  transition: color 0.35s var(--ease);
+}
+
+.controlMeta {
+  grid-area: meta;
+  justify-self: end;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted-2);
+  white-space: nowrap;
+  transition: color 0.35s var(--ease);
+}
+
+.controlTitle {
+  grid-area: title;
+  font-family: var(--f-disp);
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--muted);
+  transition: color 0.35s var(--ease);
+}
+
+.control[data-on="true"] .controlNum {
+  color: var(--txt-2);
+}
+
+.control[data-on="true"] .controlStage {
+  color: var(--yellow);
+}
+
+.control[data-on="true"] .controlMeta {
+  color: var(--txt-2);
+}
+
+.control[data-on="true"] .controlTitle,
+.control:hover .controlTitle {
+  color: var(--txt);
+}
+
+/* ── responsive ───────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .headSide {
+    max-width: 60ch;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+  }
+
+  .dialPane {
+    order: 1;
+    border-inline-end: 0;
+  }
+
+  .controls {
+    order: 2;
+  }
+
+  .readout {
+    order: 3;
+    border-top: 1px solid var(--line);
+  }
+
+  .dialBox {
+    width: min(100%, 330px);
+  }
+}
+
+@media (max-width: 720px) {
+  .line {
+    display: inline;
+  }
+
+  .dialBox {
+    width: min(100%, 300px);
+  }
+
+  .dialTop,
+  .dialHint {
+    font-size: 10.5px;
+  }
+
+  .readout {
+    padding: 22px 20px 26px;
+  }
+
+  .readoutTop {
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  .readoutTitle {
+    font-size: clamp(26px, 7vw, 32px);
+  }
+
+  .specs {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ctaRow {
+    padding-top: 24px;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .control {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 14px 20px 16px;
+    border-inline-start: 0;
+    border-top: 1px solid var(--line-d);
+  }
+
+  .control:first-child {
+    border-top: 0;
+  }
+
+  .controlTitle {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-shown="true"] .board {
+    animation: none;
+  }
+
+  .needleWrap,
+  .stopArc,
+  .stopDot,
+  .stopNum,
+  .control,
+  .control::before,
+  .controlNum,
+  .controlStage,
+  .controlMeta,
+  .controlTitle,
+  .cta,
+  .ctaArrow {
+    transition: none;
+  }
+
+  .stop[data-on="true"] .stopArc,
+  .stop[data-on="true"] .stopDot {
+    animation: none;
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "Brain Media — Brand Factory",
+    "description": "Identity built from scratch, operations that run every day, and a website and storefront that actually sell — no empty promises."
+  },
+  "common": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language"
+  },
+  "nav": {
+    "ariaLabel": "Navigation",
+    "links": [
+      { "label": "Services", "href": "#services" },
+      { "label": "Packages", "href": "#packages" },
+      { "label": "Case studies", "href": "#work" },
+      { "label": "Work", "href": "/work" },
+      { "label": "Studio", "href": "#studio" },
+      { "label": "Insights", "href": "#insights" },
+      { "label": "Contact", "href": "#contact" }
+    ],
+    "cta": "Start a project"
+  },
+  "hero": {
+    "line1a": "We build",
+    "line1b": "brands",
+    "line2a": "and run them",
+    "line2b": "every day",
+    "aria": "We build brands and run them every day.",
+    "lead": "Identity built from scratch, operations that run every day, and a website and storefront that actually sell — no empty promises.",
+    "primaryCta": "Book a 15-min call",
+    "secondaryCta": "See the work",
+    "barLabel": "SELECTED WORK / 2026",
+    "barScope": "BRAND BOOK · 2026",
+    "beltLabel": "Selected work"
+  },
+  "footer": {
+    "rail": ["Not built for the moment.", "BRAND FACTORY · AUH", "Built for what comes next."],
+    "logo": { "a": "BRAIN", "b": "MEDIA", "c": "STUDIO" },
+    "arch": "Project archive",
+    "capabilities": {
+      "title": "Capabilities",
+      "links": [
+        { "label": "Identity", "href": "#" },
+        { "label": "Arabic identity", "href": "#" },
+        { "label": "Operations", "href": "#" },
+        { "label": "Digital build", "href": "#" }
+      ]
+    },
+    "studio": {
+      "title": "Studio",
+      "links": [
+        { "label": "Services", "href": "#services" },
+        { "label": "Case studies", "href": "#work" },
+        { "label": "About", "href": "#studio" },
+        { "label": "Insights", "href": "#insights" }
+      ]
+    },
+    "contact": {
+      "title": "Contact",
+      "links": [
+        { "label": "Book a call", "href": "#contact" },
+        { "label": "hello@brainmedia.ae", "href": "mailto:hello@brainmedia.ae" },
+        { "label": "WhatsApp", "href": "#" },
+        { "label": "Instagram", "href": "#" }
+      ]
+    },
+    "meta": ["EST. 2026", "ABU DHABI · UAE", "24.4539° N, 54.3773° E"],
+    "call": {
+      "talkLabel": "LET'S TALK",
+      "talk": "Book a strategy call",
+      "mailLabel": "SEND EMAIL",
+      "mail": "hello@brainmedia.ae"
+    },
+    "bottom": {
+      "copy": "© 2026 BRAIN MEDIA · Branding & digital operations studio",
+      "privacy": "Privacy policy",
+      "terms": "Terms"
+    },
+    "quote": "Request a quote",
+    "socials": [
+      { "label": "Instagram", "text": "IG" },
+      { "label": "Behance", "text": "Bē" },
+      { "label": "TikTok", "text": "TT" }
+    ]
+  },
+  "work": {
+    "nav": "Work",
+    "title": "Work",
+    "kicker": "54 projects · 2024—2026",
+    "home": "Home",
+    "back": "Back",
+    "indexView": "Index",
+    "threeDView": "3D view",
+    "viewProject": "View project",
+    "hint": "Move the cursor to explore",
+    "hintTouch": "Drag to explore, tap to open a project",
+    "skip": "Skip intro",
+    "loading": "Preparing the gallery…",
+    "unsupported": "Interactive gallery isn’t supported on this device — showing the index.",
+    "empty": "No projects in this category yet.",
+    "projectsWord": "projects",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "filterLabel": "Filter work",
+    "allProjects": "All projects",
+    "openIndex": "Open the full index",
+    "close": "Close",
+    "next": "Next project",
+    "prev": "Previous project",
+    "detail": {
+      "overview": "Overview",
+      "story": "Story",
+      "services": "Services",
+      "sector": "Sector",
+      "year": "Year",
+      "location": "Location",
+      "website": "Visit website",
+      "gallery": "From the project",
+      "backToWork": "All work"
+    }
+  }
+}

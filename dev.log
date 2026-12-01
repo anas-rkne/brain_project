@@ -1,0 +1,57 @@
+﻿
+> brain-media@0.1.0 dev
+> next dev
+
+ظû▓ Next.js 16.4.5 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.6:3000
+- Environments: .env
+ظ£ô Ready in 1762ms
+ظ£ô Running next.config.ts took 245ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  ظذ» turbopackServerFastRefresh
+
+[ظث╖] Pulling schema from database...
+[2K[1G[ظ£ô] Pulling schema from database...
+[17:50:17] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+[17:50:17] [33mWARN[39m: [36mImage resizing is enabled for one or more collections, but sharp not installed. Please install 'sharp' and pass into the config.[39m
+ GET /ar 200 in 17.5s (next.js: 2.4s, proxy.ts: 102ms, generate-params: 9.7s, application-code: 5.4s)
+ GET /ar 200 in 270ms (next.js: 29ms, proxy.ts: 8ms, generate-params: 12ms, application-code: 221ms)
+node.exe : [browser] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by 
+"iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". (src/features/studio-webgl/assembly.ts:129:20)
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([browser] THREE...mbly.ts:129:20):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ GET /ar 200 in 229ms (next.js: 11ms, proxy.ts: 8ms, generate-params: 7ms, application-code: 203ms)
+ GET /ar 200 in 223ms (next.js: 12ms, proxy.ts: 7ms, generate-params: 0.0ms, application-code: 204ms)
+[browser] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by 
+"iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". (src/features/studio-webgl/assembly.ts:129:20)
+[browser] Image with src "/assets/la-dune-02.jpg" was detected as the Largest Contentful Paint (LCP). Please add the 
+`loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/assets/la-dune-03.jpg" was detected as the Largest Contentful Paint (LCP). Please add the 
+`loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET /ar 200 in 1335ms (next.js: 567ms, proxy.ts: 7ms, generate-params: 15ms, application-code: 746ms)
+ GET /ar 200 in 409ms (next.js: 17ms, proxy.ts: 19ms, generate-params: 0.1ms, application-code: 373ms)
+[browser] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by 
+"iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". (src/features/studio-webgl/assembly.ts:129:20)
+[browser] Image with src "/assets/la-dune-03.jpg" was detected as the Largest Contentful Paint (LCP). Please add the 
+`loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ظ£ô Compiled in 161ms
+ظ£ô Compiled in 60ms
+Generating import map
+No new imports found, skipping writing import map
+[0m[7m Cache [0m Generating import map
+[0m[7m Cache [0m No new imports found, skipping writing import map
+ GET /ar 200 in 1462ms (next.js: 723ms, proxy.ts: 20ms, generate-params: 15ms, application-code: 704ms)
+[0m[7m Cache [0m Generating import map
+[0m[7m Cache [0m No new imports found, skipping writing import map
+[0m[7m Cache [0m Generating import map
+[0m[7m Cache [0m No new imports found, skipping writing import map

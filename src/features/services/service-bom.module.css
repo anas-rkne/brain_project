@@ -1,0 +1,576 @@
+/* (04) Services — the assembly table.
+   Bill of materials + exploded view. Hairlines, part numbers, ink states.
+   No cards, no icon grid, no gradients. */
+
+/* ── head ─────────────────────────────────────────────────────── */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(26px, 5vw, 72px);
+  align-items: end;
+}
+
+.title {
+  font-size: clamp(28px, 3.35vw, 43px);
+  line-height: 1.22;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.line {
+  display: block;
+}
+
+.headSide {
+  max-width: 46ch;
+}
+
+.body {
+  color: var(--muted);
+  font-size: clamp(14.5px, 1.05vw, 16px);
+  line-height: 1.95;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: clamp(20px, 2.4vw, 28px);
+  padding-top: 14px;
+  border-top: 1px solid var(--line-d);
+  font-size: 10px;
+  color: var(--muted-2);
+}
+
+.meta b {
+  font-family: var(--f-mono);
+  color: var(--txt-2);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── desk ─────────────────────────────────────────────────────── */
+.desk {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(30px, 4.6vw, 72px);
+  margin-top: clamp(40px, 4.8vw, 64px);
+  align-items: start;
+}
+
+/* ── callout line — BOM row → plate ───────────────────────────── */
+.leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.leaderLine {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.5;
+  animation: leader-draw 0.28s var(--ease-machine) forwards;
+}
+
+.leaderDot {
+  fill: var(--yellow);
+  opacity: 0.9;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leader-dot 0.22s var(--ease-machine) 0.16s both;
+}
+
+@keyframes leader-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes leader-dot {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+/* ── the exploded view ────────────────────────────────────────── */
+.diagram {
+  min-width: 0;
+}
+
+.diagramHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 9.5px;
+  color: var(--muted-2);
+}
+
+.readout {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout b {
+  color: var(--yellow);
+  font-weight: 500;
+}
+
+.stack {
+  padding-top: clamp(16px, 2vw, 24px);
+}
+
+.plate {
+  position: relative;
+  padding-top: 14px;
+}
+
+[data-shown="true"] .plate {
+  animation: plate-in 0.75s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.plate + .plate {
+  margin-top: clamp(18px, 2.2vw, 28px);
+}
+
+.plateRule {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--line-d);
+}
+
+.plate[data-on="false"] .plateRule {
+  background: repeating-linear-gradient(90deg, var(--line-d) 0 3px, transparent 3px 7px);
+}
+
+.plate::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline-start: 0;
+  width: 0;
+  height: 2px;
+  background: var(--yellow);
+  transition: width 0.5s var(--ease);
+}
+
+.plate[data-on="true"]::before {
+  width: clamp(28px, 3vw, 44px);
+}
+
+.plate[data-hover="true"]::before {
+  width: clamp(44px, 5vw, 72px);
+}
+
+.plateHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 8px;
+}
+
+.plateCode {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  color: var(--muted-2);
+  white-space: nowrap;
+  transition: color 0.4s var(--ease);
+}
+
+.plate[data-on="true"] .plateCode {
+  color: var(--txt-2);
+}
+
+.plateName {
+  font-size: 11px;
+  color: var(--muted-2);
+  text-align: end;
+  transition: color 0.4s var(--ease);
+}
+
+.plate[data-on="true"] .plateName {
+  color: var(--muted);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: rgba(243, 241, 234, 0.8);
+  opacity: 0.14;
+  transition: opacity 0.55s var(--ease);
+}
+
+.plate[data-on="true"] .art {
+  opacity: 1;
+}
+
+.plate[data-hover="true"][data-on="false"] .art {
+  opacity: 0.42;
+}
+
+.art line,
+.art rect,
+.art circle,
+.art path,
+.art text {
+  vector-effect: non-scaling-stroke;
+}
+
+.accent {
+  fill: var(--yellow);
+}
+
+/* ── bill of materials ────────────────────────────────────────── */
+.bom {
+  min-width: 0;
+}
+
+.tableHead {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 46px;
+  gap: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  font-size: 9.5px;
+  color: var(--muted-2);
+}
+
+.tableHead span:last-child {
+  text-align: end;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  border-bottom: 1px dashed var(--line-d);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 46px;
+  gap: 12px;
+  width: 100%;
+  padding-block: clamp(15px, 1.8vw, 21px);
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  align-items: start;
+}
+
+.num {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 2px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.35s var(--ease);
+}
+
+.num em {
+  font-style: normal;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
+.row[data-on="true"] .num {
+  color: var(--txt-2);
+}
+
+.row:hover .num {
+  color: var(--yellow);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: clamp(16px, 1.45vw, 18.5px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--txt);
+}
+
+.rowDesc {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+.rowMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 3px;
+  font-size: 9.5px;
+  color: var(--muted-2);
+}
+
+.tags {
+  color: var(--muted-2);
+}
+
+.out {
+  color: var(--muted);
+}
+
+.out::before {
+  content: "↳";
+  margin-inline-end: 6px;
+  color: var(--yellow);
+  opacity: 0.8;
+}
+
+.box {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  transition: border-color 0.35s var(--ease);
+}
+
+.box i {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  transform: scale(0.4);
+  transition:
+    background 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+
+.row[data-on="true"] .box i {
+  background: var(--yellow);
+  transform: scale(1);
+}
+
+.row:hover .box {
+  border-color: var(--yellow);
+}
+
+/* ── job ticket ───────────────────────────────────────────────── */
+.ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  margin-top: clamp(22px, 2.6vw, 32px);
+  padding-block: clamp(14px, 1.8vw, 20px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ticketMain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ticketLabel {
+  font-size: 9.5px;
+  color: var(--muted-2);
+}
+
+.ticketCount {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketCount b {
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 500;
+  color: var(--yellow);
+  line-height: 1;
+}
+
+.ticketCount > span {
+  font-size: 13px;
+  color: var(--muted-2);
+}
+
+.ticketCount em {
+  font-style: normal;
+  font-family: var(--f-body);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ticketCodes {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--muted-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding-inline: 20px;
+  border: 1px solid var(--yellow);
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+
+.cta:hover {
+  background: var(--yellow);
+  color: #0a0a0a;
+}
+
+.ctaArrow {
+  font-family: var(--f-mono);
+  font-size: 14px;
+  transition: transform 0.45s var(--ease);
+}
+
+.cta:hover .ctaArrow {
+  transform: translate(3px, -3px);
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--muted-2);
+}
+
+/* ── responsive ───────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .headSide {
+    max-width: 60ch;
+  }
+
+  .desk {
+    grid-template-columns: 1fr;
+    gap: clamp(30px, 5vw, 44px);
+  }
+
+  .leaders {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .line {
+    display: inline;
+  }
+
+  .tableHead,
+  .row {
+    grid-template-columns: 30px minmax(0, 1fr) 40px;
+    gap: 10px;
+  }
+
+  .box {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ticket {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .plateName {
+    max-width: 58%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-shown="true"] .plate {
+    animation: none;
+  }
+
+  .leaderLine,
+  .leaderDot {
+    animation: none;
+  }
+
+  .art,
+  .plate::before,
+  .num,
+  .box,
+  .cta,
+  .ctaArrow,
+  .plateCode,
+  .plateName {
+    transition: none;
+  }
+}
