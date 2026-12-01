@@ -225,8 +225,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
+}
+
+.actions > * {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
 }
 
 /* technical bar */
@@ -368,8 +374,8 @@
   }
 
   .cta {
-    align-items: flex-start;
-    text-align: start;
+    align-items: center;
+    text-align: center;
     margin-top: 24px;
     gap: 13px;
   }
@@ -379,7 +385,7 @@
   }
 
   .actions {
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .bar {
@@ -401,6 +407,18 @@
 @media (max-width: 560px) {
   .barRight {
     display: none;
+  }
+
+  /* Keep both calls to action on one line on small phones. */
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1 1 0;
+    gap: 6px;
+    padding-inline: 10px;
+    font-size: 12px;
   }
 }
 

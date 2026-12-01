@@ -240,37 +240,63 @@
   color: var(--muted);
 }
 
-/* Plates are capped by viewport height and keep their native aspect ratio, so
-   a 4:5 poster or a 9:16 story never becomes a two-screen-tall image. */
+/* Justified rows — every row fills the content width. Each plate grows in
+   proportion to its aspect ratio, so all images in a row share one height and
+   the gaps stay identical. A lone trailing image is centred with two invisible
+   spacers that restore the previous row's proportions. */
 .gallery {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(10px, 1.2vw, 18px);
-  margin-top: 24px;
+  flex-direction: column;
+  gap: clamp(12px, 1.6vw, 22px);
+  margin-top: 28px;
+}
+
+.galleryRow {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(12px, 1.6vw, 22px);
 }
 
 .plate {
-  display: flex;
-  justify-content: center;
-  width: calc(50% - clamp(5px, 0.6vw, 9px));
+  flex-grow: var(--ar);
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0;
+  aspect-ratio: var(--ar);
   margin: 0;
-}
-
-.plate img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: min(74svh, 820px);
-  object-fit: contain;
+  overflow: hidden;
   border: 1px solid var(--line-soft);
   background: #101010;
   transition: border-color var(--t-hover) var(--ease-machine);
 }
 
-.plate:hover img {
+.plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-machine);
+}
+
+.plate:hover {
   border-color: rgba(255, 255, 255, 0.26);
+}
+
+.plate:hover img {
+  transform: scale(1.015);
+}
+
+.rowSpacer {
+  flex-grow: var(--ar);
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.plateSolo {
+  flex: 0 0 auto;
+  width: min(100%, calc(78svh * var(--ar)));
+  margin-inline: auto;
 }
 
 /* Pager ------------------------------------------------------ */
@@ -376,12 +402,21 @@
     padding: 0 18px;
   }
 
-  .plate {
-    width: 100%;
+  .galleryRow {
+    flex-wrap: wrap;
   }
 
-  .plate img {
-    max-height: none;
+  .plate,
+  .rowSpacer {
+    flex: 0 0 100%;
+  }
+
+  .rowSpacer {
+    display: none;
+  }
+
+  .plate {
+    width: 100%;
   }
 
   .pager {
