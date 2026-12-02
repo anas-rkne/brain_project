@@ -638,7 +638,11 @@ export function createGallery(options: GalleryOptions): GalleryHandle {
     dragMoved = 0
     dragStart = performance.now()
     canvas.style.cursor = 'grabbing'
-    canvas.setPointerCapture?.(event.pointerId)
+    try {
+      canvas.setPointerCapture?.(event.pointerId)
+    } catch {
+      // Synthetic or already-released pointers have no capture target.
+    }
   }
 
   const onPointerUp = (event: PointerEvent) => {

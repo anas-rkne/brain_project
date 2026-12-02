@@ -295,7 +295,7 @@
 
 .plateSolo {
   flex: 0 0 auto;
-  width: min(100%, calc(78svh * var(--ar)));
+  width: min(100%, calc(84svh * var(--ar)), 780px);
   margin-inline: auto;
 }
 

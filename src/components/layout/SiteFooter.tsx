@@ -4,6 +4,19 @@ import { LocaleSwitch } from '@/components/layout/LocaleSwitch'
 import type { Locale } from '@/lib/i18n/config'
 import type { Dictionary } from '@/lib/i18n/dictionaries'
 
+const PLATE_PULSES = [
+  { id: 'a', top: '16%', left: '14%', delay: '0s', dur: '3.6s' },
+  { id: 'b', top: '30%', left: '72%', delay: '0.9s', dur: '3.2s' },
+  { id: 'c', top: '54%', left: '22%', delay: '1.7s', dur: '4s' },
+  { id: 'd', top: '68%', left: '62%', delay: '0.4s', dur: '3.4s' },
+  { id: 'e', top: '22%', left: '46%', delay: '2.2s', dur: '3.8s' },
+  { id: 'f', top: '78%', left: '38%', delay: '1.3s', dur: '3s' },
+  { id: 'g', top: '44%', left: '84%', delay: '2.6s', dur: '4.2s' },
+  { id: 'h', top: '62%', left: '90%', delay: '0.7s', dur: '3.5s' },
+  { id: 'i', top: '86%', left: '78%', delay: '1.9s', dur: '3.9s' },
+  { id: 'j', top: '10%', left: '88%', delay: '3.1s', dur: '4.4s' },
+]
+
 interface SiteFooterProps {
   locale: Locale
   dict: Dictionary
@@ -23,17 +36,26 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
         </div>
 
         <div className="grid gap-10 py-12 md:grid-cols-[1.1fr_1.6fr]">
-          <div className="flex min-h-[260px] flex-col justify-between rounded-3xl border border-white/10 bg-surface p-7">
-            <div className="font-latin text-[clamp(38px,4.4vw,54px)] font-bold leading-[0.88] tracking-[-0.02em]">
-              {footer.logo.a}
-              <i className="not-italic text-yellow">{footer.logo.b}</i>
-              <small className="mt-2 block font-mono text-[9px] font-normal tracking-[0.3em] text-muted">
+          <div className="logo-plate relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-surface p-7">
+            <div className="logo-plate__grid" aria-hidden="true" />
+            <div className="logo-plate__pulses" aria-hidden="true">
+              {PLATE_PULSES.map((p) => (
+                <span
+                  key={p.id}
+                  style={{ top: p.top, left: p.left, animationDelay: p.delay, animationDuration: p.dur }}
+                />
+              ))}
+            </div>
+            <div className="relative z-[1]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/SVG/logo-stacked.svg" alt="Brain Media" className="h-[96px] w-auto" />
+              <small className="mt-3 block font-mono text-[9px] font-normal tracking-[0.3em] text-muted">
                 {footer.logo.c}
               </small>
             </div>
             <Link
               href={`/${locale}#work`}
-              className="flex items-center justify-between border-t border-white/10 pt-4 text-[13px] text-txt/85 transition-colors hover:text-txt"
+              className="relative z-[1] flex items-center justify-between border-t border-white/10 pt-4 text-[13px] text-txt/85 transition-colors hover:text-txt"
             >
               {footer.arch}
               <span aria-hidden>↖</span>

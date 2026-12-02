@@ -1,0 +1,380 @@
+/* ============================================================
+   THE STUDIO TABLE — project gallery
+   Prints laid on a dark work surface, lit by a desk lamp.
+   ============================================================ */
+
+.table {
+  --lx: 0;
+  --ly: 14;
+  --lamp-x: 50%;
+  --lamp-y: 40%;
+  --par-surface: 0px;
+  --par-prints: 0px;
+  --par-meta: 0px;
+  position: relative;
+  isolation: isolate;
+  margin-top: 28px;
+  padding: clamp(22px, 3.6vw, 56px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0b0b0a;
+}
+
+.table::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 5px 5px;
+  transform: translateY(var(--par-surface));
+  pointer-events: none;
+}
+
+.lamp {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    520px circle at var(--lamp-x) var(--lamp-y),
+    rgba(255, 238, 196, 0.07),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 500ms var(--ease-machine);
+  pointer-events: none;
+}
+
+.table:hover .lamp,
+.table:focus-within .lamp {
+  opacity: 1;
+}
+
+.crop {
+  position: absolute;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.crop[data-corner='tl'] {
+  top: 10px;
+  inset-inline-start: 10px;
+  border-top: 1px solid var(--muted);
+  border-inline-start: 1px solid var(--muted);
+}
+
+.crop[data-corner='tr'] {
+  top: 10px;
+  inset-inline-end: 10px;
+  border-top: 1px solid var(--muted);
+  border-inline-end: 1px solid var(--muted);
+}
+
+.crop[data-corner='bl'] {
+  bottom: 10px;
+  inset-inline-start: 10px;
+  border-bottom: 1px solid var(--muted);
+  border-inline-start: 1px solid var(--muted);
+}
+
+.crop[data-corner='br'] {
+  bottom: 10px;
+  inset-inline-end: 10px;
+  border-bottom: 1px solid var(--muted);
+  border-inline-end: 1px solid var(--muted);
+}
+
+.meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transform: translateY(var(--par-meta));
+}
+
+.ruler {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 10px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.16) 0 1px,
+    transparent 1px 11px
+  );
+  opacity: 0.7;
+  transform: translateY(var(--par-meta));
+}
+
+.prints {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(38px, 5.6vw, 92px) clamp(20px, 4vw, 64px);
+  margin-top: clamp(30px, 4.4vw, 62px);
+  transform: translateY(var(--par-prints));
+}
+
+.print {
+  position: relative;
+  margin: 0;
+  transform: rotate(var(--rot)) translateY(var(--shift));
+  transition: transform 600ms var(--ease-paper);
+}
+
+.print:hover {
+  z-index: 4;
+  transform: rotate(0.3deg) translateY(calc(var(--shift) - 6px));
+}
+
+.printButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: none;
+  color: inherit;
+  text-align: inherit;
+  cursor: zoom-in;
+}
+
+.printButton:focus-visible {
+  outline: none;
+}
+
+.printButton:focus-visible .paper {
+  outline: 1px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.paper {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: clamp(6px, 0.7vw, 11px);
+  background: #f1eee5;
+  box-shadow: calc(var(--lx) * 1px) calc(var(--ly) * 1px) 34px rgba(0, 0, 0, 0.48);
+  transition: box-shadow 600ms var(--ease-paper);
+}
+
+.print:hover .paper {
+  box-shadow: calc(var(--lx) * 1px) calc(var(--ly) * 1px + 10px) 54px rgba(0, 0, 0, 0.56);
+}
+
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Yellow index tab that slides out from under the print. */
+.tab {
+  position: absolute;
+  z-index: 0;
+  top: -11px;
+  inset-inline-start: clamp(12px, 2vw, 26px);
+  display: inline-flex;
+  align-items: center;
+  height: 13px;
+  padding: 0 7px;
+  background: var(--yellow);
+  color: #0a0a0a;
+  font-family: var(--f-mono);
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transform: translateY(9px);
+  transition:
+    opacity 300ms var(--ease-machine),
+    transform 300ms var(--ease-machine);
+}
+
+.print:hover .tab,
+.printButton:focus-visible .tab {
+  opacity: 1;
+  transform: none;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(241, 238, 229, 0.42);
+  transition: color 300ms var(--ease-machine);
+}
+
+.print:hover .caption {
+  color: rgba(241, 238, 229, 0.7);
+}
+
+/* Lightbox ---------------------------------------------------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 40px);
+  background: rgba(4, 4, 4, 0.86);
+  animation: scrim-in 320ms ease both;
+}
+
+.lightboxPanel {
+  width: min(88vw, calc(82svh * var(--ar)));
+  margin: 0;
+  animation: panel-in 560ms var(--ease-paper) both;
+}
+
+.lightboxPaper {
+  padding: clamp(6px, 0.8vw, 12px);
+  background: #f1eee5;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+}
+
+.lightboxPaper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lightboxBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(241, 238, 229, 0.6);
+}
+
+.lightboxClose {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(241, 238, 229, 0.28);
+  background: transparent;
+  color: #f1eee5;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 200ms var(--ease-machine),
+    color 200ms var(--ease-machine);
+}
+
+.lightboxClose:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.lightbox[data-closing='true'] {
+  animation: scrim-out 220ms ease both;
+}
+
+.lightbox[data-closing='true'] .lightboxPanel {
+  animation: panel-out 220ms ease both;
+}
+
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scrim-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.945) rotate(-0.7deg);
+  }
+}
+
+@keyframes panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(18px) scale(0.965) rotate(-0.4deg);
+  }
+}
+
+/* Responsive -------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .meta span:nth-child(2) {
+    display: none;
+  }
+
+  .prints {
+    grid-template-columns: 1fr;
+    gap: clamp(36px, 9vw, 56px);
+    transform: none;
+  }
+
+  .print,
+  .print:hover {
+    transform: rotate(calc(var(--rot) * 0.5));
+  }
+
+  .print:hover {
+    transform: rotate(0.2deg) translateY(-4px);
+  }
+
+  .ruler,
+  .meta {
+    transform: none;
+  }
+
+  .lightboxPanel {
+    width: min(92vw, calc(78svh * var(--ar)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print,
+  .paper,
+  .tab,
+  .caption {
+    transition-duration: 1ms;
+  }
+
+  .lightbox,
+  .lightboxPanel,
+  .lightbox[data-closing='true'],
+  .lightbox[data-closing='true'] .lightboxPanel {
+    animation-duration: 1ms;
+  }
+
+  .prints,
+  .meta,
+  .ruler,
+  .table::before {
+    transform: none !important;
+  }
+}

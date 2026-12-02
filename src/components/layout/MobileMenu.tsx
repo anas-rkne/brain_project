@@ -38,7 +38,7 @@ export function MobileMenu({ locale, links, cta, labels }: MobileMenuProps) {
         aria-controls="mobile-menu"
         aria-label={open ? labels.close : labels.menu}
         onClick={() => setOpen((value) => !value)}
-        className="ms-auto grid size-11 flex-none place-items-center border border-white/12 bg-white/6 text-txt transition-colors hover:bg-white/10 lg:hidden"
+        className="ms-auto grid size-11 flex-none place-items-center border border-white/12 bg-white/6 text-txt transition-colors hover:bg-white/10 sm:ms-0 lg:hidden"
       >
         <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden>
           {open ? (

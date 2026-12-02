@@ -1001,7 +1001,8 @@ html.js .rv.in {
 .boot__core { position: relative; width: min(40vw, 420px); aspect-ratio: 1; display: grid; place-items: center; }
 .boot__ring { position: absolute; inset: 6%; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.09); }
 .boot__ring--d { inset: 0; border-style: dashed; border-color: rgba(255, 255, 255, 0.08); animation: spin 40s linear infinite; }
-.boot__disc { width: 56%; height: 56%; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #1b1b1b, #0b0b0b 70%); border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden; }
+.boot__disc { width: 72%; display: grid; place-items: center; }
+.boot__disc img { width: 100%; height: auto; display: block; }
 .boot__tags { position: absolute; inset: 0; pointer-events: none; }
 .boot__tag { position: absolute; font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.1em; color: #7c7a74; white-space: nowrap; }
 .boot__tag i { display: inline-block; width: 5px; height: 5px; background: var(--yellow); margin-inline-start: 6px; vertical-align: middle; }
@@ -1081,4 +1082,49 @@ html.js .rv.in {
 
   .jt__bar { transform: scaleX(1); }
   .jt__gate { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+
+/* footer logo plate — animated dot grid (permanent pulsing brand dots) */
+.logo-plate__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  background-position: 50% 50%;
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 65% 35%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 65% 35%, #000 25%, transparent 100%);
+}
+
+.logo-plate__pulses {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.logo-plate__pulses span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 10px 1px rgba(251, 226, 61, 0.65);
+  opacity: 0.12;
+  transform: scale(0.5);
+  animation: plate-pulse 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes plate-pulse {
+  0%, 100% { opacity: 0.12; transform: scale(0.5); }
+  45% { opacity: 1; transform: scale(1.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-plate__pulses span {
+    animation: none;
+    opacity: 0.5;
+    transform: scale(1);
+  }
 }

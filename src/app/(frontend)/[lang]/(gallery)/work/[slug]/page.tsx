@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import type { CSSProperties } from 'react'
 
 import {
   findWorkProject,
@@ -11,8 +10,8 @@ import {
   getProjectIndex,
   projectCategoryLabel,
   workProjects,
-  type WorkImage,
 } from '@/content/work'
+import { TableGallery } from '@/features/work-gallery/TableGallery'
 import styles from '@/features/work-gallery/work-detail.module.css'
 import { isLocale, locales } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionaries'
@@ -83,18 +82,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const prev = getPrevProject(project.slug)
   const next = getNextProject(project.slug)
   const workHref = `/${lang}/work?category=${project.category}`
-
-  // Justified rows: images keep their native proportions and each row fills the
-  // full content width. Within a row the widths are proportional to each
-  // image's aspect ratio, which gives every image the exact same height — so
-  // rows line up and the gutters stay consistent. A trailing single image is
-  // centred at the width that matches the previous row's height.
-  const aspect = (image: WorkImage) => image.width / image.height
-  const sumAspect = (images: WorkImage[]) => images.reduce((total, image) => total + aspect(image), 0)
-  const galleryRows: WorkImage[][] = []
-  for (let index = 0; index < project.gallery.length; index += 3) {
-    galleryRows.push(project.gallery.slice(index, index + 3))
-  }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -191,57 +178,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <h2 id="project-gallery">{copy.gallery}</h2>
           <span>{String(project.gallery.length).padStart(2, '0')}</span>
         </div>
-        <div className={styles.gallery}>
-          {galleryRows.map((row, rowIndex) => {
-            const isSolo = row.length === 1 && rowIndex === 0
-            const isTrailing = row.length === 1 && rowIndex > 0
-            const rowAspect = sumAspect(row)
-            const previousAspect = rowIndex > 0 ? sumAspect(galleryRows[rowIndex - 1]) : 0
-            const spacerAspect = isTrailing ? Math.max(0, (previousAspect - rowAspect) / 2) : 0
-            const rowSizes = isSolo
-              ? '(max-width: 900px) 100vw, 60vw'
-              : isTrailing
-                ? '(max-width: 900px) 100vw, 40vw'
-                : '(max-width: 900px) 100vw, 33vw'
-
-            return (
-              <div className={styles.galleryRow} key={row[0].src}>
-                {spacerAspect > 0 && (
-                  <span
-                    aria-hidden
-                    className={styles.rowSpacer}
-                    style={{ '--ar': spacerAspect } as CSSProperties}
-                  />
-                )}
-
-                {row.map((image) => (
-                  <figure
-                    className={`${styles.plate} ${isSolo ? styles.plateSolo : ''}`}
-                    key={image.src}
-                    style={{ '--ar': aspect(image) } as CSSProperties}
-                  >
-                    <Image
-                      src={image.src}
-                      alt={locale === 'ar' ? image.alt.ar : image.alt.en}
-                      width={image.width}
-                      height={image.height}
-                      sizes={rowSizes}
-                      loading={rowIndex === 0 ? 'eager' : 'lazy'}
-                    />
-                  </figure>
-                ))}
-
-                {spacerAspect > 0 && (
-                  <span
-                    aria-hidden
-                    className={styles.rowSpacer}
-                    style={{ '--ar': spacerAspect } as CSSProperties}
-                  />
-                )}
-              </div>
-            )
-          })}
-        </div>
+        <TableGallery
+          images={project.gallery}
+          services={project.services}
+          locale={locale}
+          name={name}
+          year={project.year}
+        />
       </section>
 
       <nav className={styles.pager} aria-label={dict.work.allProjects}>

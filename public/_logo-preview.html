@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Brain Media — Logo versions preview</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, monospace; background: #1a1a1a; color: #eee; }
+  h1 { font-size: 16px; letter-spacing: .2em; text-transform: uppercase; padding: 18px 24px 0; margin: 0; }
+  .sub { padding: 4px 24px 18px; font-size: 11px; color: #888; }
+  .grid { display: grid; gap: 18px; padding: 0 24px 40px; grid-template-columns: repeat(2, 1fr); }
+  .card { border: 1px solid #333; background: #222; }
+  .card h2 { font-size: 11px; font-weight: 600; letter-spacing: .08em; padding: 10px 12px; margin: 0; border-bottom: 1px solid #333; color: #ffd; }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .cell { display: flex; align-items: center; justify-content: center; padding: 16px; aspect-ratio: 1; }
+  .cell img { max-width: 78%; max-height: 78%; }
+  .light { background: #f2f2ee; }
+  .dark  { background: #0a0a0a; }
+  .gold  { background: #f0c519; }
+  .tag { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; text-align: center; padding: 4px 0 8px; color: #777; }
+</style>
+</head>
+<body>
+  <h1>Brain Media — Logo Versions</h1>
+  <div class="sub">Each version shown on light (#f2f2ee), dark (#0a0a0a) and brand-gold (#f0c519)</div>
+  <div class="grid" id="grid"></div>
+<script>
+  const files = [
+    "Artboard 1.svg",
+    "Artboard 1 copy.svg",
+    "Artboard 1 copy 2.svg",
+    "Artboard 1 copy 3.svg",
+    "Artboard 1 copy 4.svg",
+    "Artboard 1 copy 5.svg"
+  ];
+  const grid = document.getElementById("grid");
+  files.forEach((f) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const url = "/SVG/" + encodeURIComponent(f);
+    card.innerHTML = `
+      <h2>${f}</h2>
+      <div class="row3">
+        <div class="cell light"><img src="${url}" alt=""></div>
+        <div class="cell dark"><img src="${url}" alt=""></div>
+        <div class="cell gold"><img src="${url}" alt=""></div>
+      </div>
+      <div class="tag">light &nbsp;·&nbsp; dark &nbsp;·&nbsp; gold</div>
+    `;
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>
